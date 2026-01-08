@@ -14,6 +14,13 @@ const app = express();
 app.use(cors());
 app.use(bodyParser.json());
 
+app.get("/", (req, res) => {
+  res.json({
+    status: "ok",
+    message: "PTC backend is running 🚀"
+  });
+});
+
 // ===== Rota para registrar usuário =====
 app.post("/telegram/register", async (req, res) => {
   const { telegramId, name } = req.body;
